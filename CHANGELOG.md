@@ -1,5 +1,17 @@
 # helm-charts
 
+## 3.9.0
+
+### Minor Changes
+
+- a879863: feat: `clickstack.opamp.enabled` (default `true`) controls whether the OTel collector is managed over OpAMP. Set it to `false` with the HyperDX EE image: EE's OpAMP server only manages ClickStack Cloud collectors, so on the chart the collector crashlooped waiting for config. With `false` the collector runs standalone from its built-in config and the app no longer exposes the OpAMP port. The standalone collector does not check HyperDX ingestion keys, so set `clickstack.secrets.OTLP_AUTH_TOKEN` to require a bearer token on OTLP. Existing installs are unchanged.
+
+### Patch Changes
+
+- 87f5aef: chore: bump ClickHouse server and keeper images to 26.8.51.4-alpine
+- 7333210: fix: every grant on a ClickHouse user now applies. A `grants` list under `clickhouse.cluster.spec.settings.extraUsersConfig.users` rendered as repeated `<grants>` elements, and ClickHouse applied only the first one, so a user with several grants was missing permissions with no error. The chart now renders the list as one `grants` block with all its queries. Lists of `{query: ...}` maps, plain query strings and an existing `grants: {query: [...]}` block all work. Before upgrading, check each user's grants list: entries after the first take effect for the first time.
+- 69bc658: chore: update appVersion to 2.47.0
+
 ## 3.8.0
 
 ### Minor Changes
