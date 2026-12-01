@@ -436,7 +436,7 @@ clickhouse:
       containerTemplate:
         image:
           repository: clickhouse/clickhouse-keeper
-          tag: "26.8.37.168-alpine"
+          tag: "26.8.51.4-alpine"
       replicas: 1
       dataVolumeClaimSpec:
         accessModes:
@@ -450,7 +450,7 @@ clickhouse:
       containerTemplate:
         image:
           repository: clickhouse/clickhouse-server
-          tag: "26.8.37.168-alpine"
+          tag: "26.8.51.4-alpine"
         resources:
           requests:
             cpu: 500m
