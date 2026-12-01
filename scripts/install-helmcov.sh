@@ -26,7 +26,6 @@ case "${arch}" in
 esac
 
 archive="helmcov_${HELMCOV_VERSION#v}_${os}_${arch}.tar.gz"
-base_url="https://github.com/ClickHouse/helmcov/releases/download/${HELMCOV_VERSION}"
 
 mkdir -p "${TOOLS_DIR}"
 tmp_dir="$(mktemp -d)"
@@ -35,8 +34,9 @@ trap 'rm -rf "${tmp_dir}" "${HELMCOV_BIN}.tmp"' EXIT
 if command -v sha256sum >/dev/null; then sha256=(sha256sum); else sha256=(shasum -a 256); fi
 
 echo "Downloading helmcov ${HELMCOV_VERSION}..."
-curl -fsSL "${base_url}/checksums.txt" -o "${tmp_dir}/checksums.txt"
-curl -fsSL "${base_url}/${archive}" -o "${tmp_dir}/${archive}"
+# helmcov is private, so this needs gh logged in as someone who can read ClickHouse/helmcov.
+gh release download "${HELMCOV_VERSION}" --repo ClickHouse/helmcov --dir "${tmp_dir}" \
+  --pattern checksums.txt --pattern "${archive}"
 
 # Pinning checksums.txt pins every platform archive, since release assets can be replaced.
 echo "${HELMCOV_CHECKSUMS_SHA256}  checksums.txt" > "${tmp_dir}/checksums.txt.sha256"

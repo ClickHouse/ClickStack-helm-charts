@@ -98,12 +98,14 @@ COVERAGE_THRESHOLD=99 BRANCH_COVERAGE_THRESHOLD=90 make coverage
 ```
 
 Downloads the helmcov release pinned in `scripts/tool-versions.env` into `.tools/`
-and fails below **99% line and 90% branch coverage**. Outputs `coverage.out` (Go
-coverprofile) and `coverage.xml` (Cobertura).
+with `gh`, which must be logged in as someone who can read the private
+`ClickHouse/helmcov` repo. Fails below **99% line and 90% branch coverage**.
+Outputs `coverage.out` (Go coverprofile) and `coverage.xml` (Cobertura).
 
 CI runs the [helmcov GitHub Action](https://github.com/ClickHouse/helmcov)
 via the `helmcov` job in `.github/workflows/helm-test.yaml`, which posts or updates
-a pull request comment with line/branch coverage and uncovered details.
+a pull request comment with line/branch coverage and uncovered details. The job
+reads helmcov with a GitHub App token, so it is skipped on fork and Dependabot PRs, which get no secrets.
 
 ### Chart README (helm-docs)
 
