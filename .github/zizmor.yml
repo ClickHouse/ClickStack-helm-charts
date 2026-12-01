@@ -3,3 +3,7 @@ rules:
     ignore:
       # Installs the Claude Code CLI from a tarball verified against a pinned SHA-512.
       - deep-review.yml
+  self-repository:
+    ignore:
+      # A checkout of the private ClickHouse/helmcov action, not a path in this repo.
+      - helm-test.yaml

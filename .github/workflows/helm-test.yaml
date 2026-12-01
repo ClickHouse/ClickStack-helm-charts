@@ -97,6 +97,12 @@ jobs:
         run: make ci-setup test docs-check
 
   helmcov:
+    # helmcov is private, and fork and Dependabot PRs get no Actions secrets to fetch it.
+    # Dependabot here only bumps actions, which cannot change chart coverage.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -118,13 +124,31 @@ jobs:
       - name: Load pinned helmcov version and thresholds
         run: grep -E '^(HELMCOV_VERSION|COVERAGE_THRESHOLD|BRANCH_COVERAGE_THRESHOLD)=' scripts/tool-versions.env >> "$GITHUB_ENV"
 
+      - name: Get a token that can read helmcov
+        id: helmcov-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.HELMCOV_APP_CLIENT_ID }}
+          private-key: ${{ secrets.HELMCOV_APP_PRIVATE_KEY }}
+          owner: ClickHouse
+          repositories: helmcov
+          permission-contents: read
+
+      - name: Check out helmcov
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ClickHouse/helmcov
+          ref: 5cd3b732012914e9fd61a5b3caa7655f3e8e9ff9 # ClickHouse/helmcov#37, not yet released
+          token: ${{ steps.helmcov-token.outputs.token }}
+          path: .helmcov-action
+          persist-credentials: false
+
       - name: Run helmcov
-        uses: ClickHouse/helmcov@0eb1fb73e095ee2338daac6b880a32a4b6670c09 # v1
+        uses: ./.helmcov-action
         with:
           chart: charts/clickstack
           tests: charts/clickstack/tests
           threshold: ${{ env.COVERAGE_THRESHOLD }}
           branch-threshold: ${{ env.BRANCH_COVERAGE_THRESHOLD }}
           version: ${{ env.HELMCOV_VERSION }}
-          # Fork PRs get a read-only token, so posting the comment would 403 and fail the job.
-          comment: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          release-token: ${{ steps.helmcov-token.outputs.token }}
