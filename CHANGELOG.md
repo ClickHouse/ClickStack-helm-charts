@@ -1,5 +1,12 @@
 # helm-charts
 
+## 3.9.1
+
+### Patch Changes
+
+- 4afcefe: chore: bump ClickHouse server and keeper images to 26.8.64.6-alpine
+- 8a9aaf3: chore: update appVersion to 2.48.0
+
 ## 3.9.0
 
 ### Minor Changes
