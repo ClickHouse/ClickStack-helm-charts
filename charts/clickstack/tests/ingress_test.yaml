@@ -67,6 +67,28 @@ tests:
           path: spec.rules[0].http.paths[0].backend.service.port.number
           value: 8000
 
+  - it: should render template expressions in the primary ingress spec
+    set:
+      clickstack:
+        ingress:
+          enabled: true
+          spec:
+            rules:
+              - host: hyperdx.example.com
+                http:
+                  paths:
+                    - path: /
+                      pathType: Prefix
+                      backend:
+                        service:
+                          name: '{{ include "clickstack.hyperdx.fullname" . }}'
+                          port:
+                            name: app
+    asserts:
+      - equal:
+          path: spec.rules[0].http.paths[0].backend.service.name
+          value: RELEASE-NAME-clickstack-app
+
   - it: should fail when ingress is enabled but spec is empty
     set:
       clickstack:

@@ -475,4 +475,12 @@ stringData:
   {{- range $k, $v := .Values.clickstack.secrets }}
   {{ $k }}: {{ tpl (toString $v) $ | quote }}
   {{- end }}
+  {{- /* HyperDX sends its own telemetry to the bundled collector, which rejects it without the token. */}}
+  {{- $s := .Values.clickstack.secrets }}
+  {{- $c := .Values.clickstack.config }}
+  {{- $token := tpl (toString ($s.OTLP_AUTH_TOKEN | default "")) $ }}
+  {{- $toBundled := and (index .Values "otel-collector" "enabled") (contains (include "clickstack.otel.fullname" $) (tpl (toString $c.OTEL_EXPORTER_OTLP_ENDPOINT) $)) }}
+  {{- if and $token $toBundled (not (hasKey $s "OTEL_EXPORTER_OTLP_HEADERS")) (not (hasKey $c "OTEL_EXPORTER_OTLP_HEADERS")) }}
+  OTEL_EXPORTER_OTLP_HEADERS: {{ printf "authorization=Bearer %s" $token | quote }}
+  {{- end }}
 {{- end }}

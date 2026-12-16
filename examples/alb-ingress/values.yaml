@@ -49,21 +49,6 @@ clickstack:
                     name: '{{ include "clickstack.hyperdx.fullname" . }}'
                     port:
                       name: app
-    additionalIngresses:
-      - name: otel-collector
-        annotations:
-          alb.ingress.kubernetes.io/scheme: internal
-          alb.ingress.kubernetes.io/target-type: ip
-          alb.ingress.kubernetes.io/group.name: clickstack-otel
-          alb.ingress.kubernetes.io/healthcheck-path: /
-          alb.ingress.kubernetes.io/healthcheck-port: "13133"
-        ingressClassName: alb
-        hosts:
-          - host: otel.internal.example.com
-            paths:
-              - path: /
-                pathType: Prefix
-                port: 4318
 
   deployment:
     replicas: 2
@@ -93,3 +78,30 @@ clickstack:
             target:
               type: Utilization
               averageUtilization: 80
+
+# Internal ALB for the OTel collector. A full manifest, so the backend can name the
+# collector Service, which doesn't share the chart's fullname prefix.
+additionalManifests:
+  - apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      name: '{{ include "clickstack.otel.fullname" . }}-ingress'
+      annotations:
+        alb.ingress.kubernetes.io/scheme: internal
+        alb.ingress.kubernetes.io/target-type: ip
+        alb.ingress.kubernetes.io/group.name: clickstack-otel
+        alb.ingress.kubernetes.io/healthcheck-path: /
+        alb.ingress.kubernetes.io/healthcheck-port: "13133"
+    spec:
+      ingressClassName: alb
+      rules:
+        - host: otel.internal.example.com
+          http:
+            paths:
+              - path: /
+                pathType: Prefix
+                backend:
+                  service:
+                    name: '{{ include "clickstack.otel.fullname" . }}'
+                    port:
+                      number: 4318
