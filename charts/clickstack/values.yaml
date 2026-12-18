@@ -148,7 +148,8 @@ clickstack:
     # Per-signal TTLs and reconcile need collector image 2.36.0 or newer.
     # Service endpoint defaults -- override to use external instances
     FRONTEND_URL: "http://localhost:3000"
-    MONGO_URI: 'mongodb://hyperdx:{{ .Values.clickstack.secrets.MONGODB_PASSWORD }}@{{ include "clickstack.mongodb.svc" . }}:27017/hyperdx?authSource=hyperdx'
+    # Names the replica set so the driver finds the new primary after a failover.
+    MONGO_URI: 'mongodb://hyperdx:{{ .Values.clickstack.secrets.MONGODB_PASSWORD }}@{{ include "clickstack.mongodb.svc" . }}:27017/hyperdx?authSource=hyperdx&replicaSet={{ include "clickstack.mongodb.fullname" . }}'
     OTEL_EXPORTER_OTLP_ENDPOINT: 'http://{{ include "clickstack.otel.fullname" . }}:4318'
     # HyperDX's own browser and Next.js server telemetry. Browsers can't reach the in-cluster
     # endpoint above, so this is on only when a browser-reachable collector URL is set:
@@ -156,7 +157,8 @@ clickstack:
     HDX_EXPORTER_ENABLED: '{{ if .Values.clickstack.config.NEXT_PUBLIC_OTEL_EXPORTER_OTLP_ENDPOINT }}true{{ else }}false{{ end }}'
     CLICKHOUSE_ENDPOINT: 'tcp://{{ include "clickstack.clickhouse.svc" . }}:{{ .Values.clickhouse.nativePort }}?dial_timeout=10s'
     CLICKHOUSE_SERVER_ENDPOINT: '{{ include "clickstack.clickhouse.svc" . }}:{{ .Values.clickhouse.nativePort }}'
-    CLICKHOUSE_PROMETHEUS_METRICS_ENDPOINT: '{{ include "clickstack.clickhouse.svc" . }}:{{ .Values.clickhouse.prometheus.port }}'
+    # Empty (no Prometheus remote write) unless the chart configured the in-cluster ClickHouse to receive it.
+    CLICKHOUSE_PROMETHEUS_METRICS_ENDPOINT: '{{ if and .Values.clickhouse.enabled (include "clickstack.clickhouse.promqlEnabled" .) }}{{ include "clickstack.clickhouse.svc" . }}:{{ .Values.clickhouse.prometheus.port }}{{ end }}'
     OPAMP_SERVER_URL: '{{ if include "clickstack.opampEnabled" . }}http://{{ include "clickstack.hyperdx.fullname" . }}:{{ .Values.clickstack.ports.opamp }}{{ end }}'
     # PromQL feature flags, driven by clickstack.promql.enabled.
     ENABLE_PROMQL: '{{ if .Values.clickstack.promql.enabled }}true{{ else }}false{{ end }}'

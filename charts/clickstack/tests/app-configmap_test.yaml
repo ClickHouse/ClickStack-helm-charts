@@ -20,7 +20,7 @@ tests:
           value: "false"
       - matchRegex:
           path: data.MONGO_URI
-          pattern: mongodb://hyperdx:.*@.*-mongodb-svc:27017/hyperdx
+          pattern: mongodb://hyperdx:.*@.*-mongodb-svc:27017/hyperdx\?authSource=hyperdx&replicaSet=RELEASE-NAME-clickstack-mongodb$
       - matchRegex:
           path: data.CLICKHOUSE_ENDPOINT
           pattern: "tcp://.*-clickhouse-clickhouse-headless:9000"
