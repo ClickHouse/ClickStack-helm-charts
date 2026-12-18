@@ -2,7 +2,7 @@
 
 Each section lists what changes when you upgrade to that chart version and anything you have to do first, newest first. A version that isn't listed needs nothing beyond `helm upgrade`. The full list of changes is in [CHANGELOG.md](../CHANGELOG.md).
 
-## Unreleased
+## 3.9.2
 
 - The default `MONGO_URI` gains `&replicaSet=<release>-clickstack-mongodb`, so the HyperDX pods roll once. Values that set `clickstack.config.MONGO_URI` are unaffected.
 - `CLICKHOUSE_PROMETHEUS_METRICS_ENDPOINT` is now empty, turning off Prometheus remote write, when `clickhouse.enabled` is `false`, `clickstack.promql.enabled` is `false` or ClickHouse is older than 26.6. To keep sending to your own endpoint, set it in `clickstack.config`.
