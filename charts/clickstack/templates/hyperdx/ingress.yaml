@@ -15,7 +15,7 @@ metadata:
   {{- end }}
 {{- with .Values.clickstack.ingress.spec }}
 spec:
-  {{- toYaml . | nindent 2 }}
+  {{- tpl (toYaml .) $ | nindent 2 }}
 {{- end }}
 {{- range .Values.clickstack.ingress.additionalIngresses }}
 ---

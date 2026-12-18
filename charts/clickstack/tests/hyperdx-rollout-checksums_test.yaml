@@ -20,7 +20,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.metadata.annotations["checksum/clickstack-config"]
-          value: ab3037603573ead5d1c9f9878c4437fa49a4d615b4229dc9633b3c26c150a500
+          value: d4534b6303d42347d92395dbc49e12bd4c258d51b5a92643c9b80d4f7169deb6
       - equal:
           path: spec.template.metadata.annotations["checksum/clickstack-secret"]
           value: 93200c574b88c22d434ac7d53d4f1105effa8d491a41f9102e131b7f5b919218
@@ -34,7 +34,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.metadata.annotations["checksum/clickstack-config"]
-          value: bd473aedda4bbc33639c2e46f3948f8ad391c86204020d7e28dc42d511286afb
+          value: 1852ff2dca05f8ac2035f90d0a93ffebca6074c25d71f90ac4f83fe0513c72e7
       - equal:
           path: spec.template.metadata.annotations["checksum/clickstack-secret"]
           value: 93200c574b88c22d434ac7d53d4f1105effa8d491a41f9102e131b7f5b919218
@@ -48,7 +48,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.metadata.annotations["checksum/clickstack-config"]
-          value: ab3037603573ead5d1c9f9878c4437fa49a4d615b4229dc9633b3c26c150a500
+          value: d4534b6303d42347d92395dbc49e12bd4c258d51b5a92643c9b80d4f7169deb6
       - equal:
           path: spec.template.metadata.annotations["checksum/clickstack-secret"]
           value: 1adcdfb26c7114f9990031b28eb1ae1d7097dcf27c16487d16c8666da062a507
@@ -110,7 +110,7 @@ tests:
           value: preserved
       - equal:
           path: spec.template.metadata.annotations["checksum/clickstack-config"]
-          value: ab3037603573ead5d1c9f9878c4437fa49a4d615b4229dc9633b3c26c150a500
+          value: d4534b6303d42347d92395dbc49e12bd4c258d51b5a92643c9b80d4f7169deb6
       - equal:
           path: spec.template.metadata.annotations["checksum/clickstack-secret"]
           value: 93200c574b88c22d434ac7d53d4f1105effa8d491a41f9102e131b7f5b919218
@@ -130,7 +130,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.metadata.annotations["checksum/clickstack-config"]
-          value: ab3037603573ead5d1c9f9878c4437fa49a4d615b4229dc9633b3c26c150a500
+          value: d4534b6303d42347d92395dbc49e12bd4c258d51b5a92643c9b80d4f7169deb6
       - equal:
           path: spec.template.metadata.annotations["checksum/clickstack-secret"]
           value: 93200c574b88c22d434ac7d53d4f1105effa8d491a41f9102e131b7f5b919218

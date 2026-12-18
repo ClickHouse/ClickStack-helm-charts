@@ -7,7 +7,7 @@ This example shows how to deploy ClickStack using an [AWS Application Load Balan
 The `values.yaml` in this directory:
 
 - Configures the primary ingress with ALB annotations and spec (public-facing, HTTPS, health checks, session stickiness)
-- Adds an internal ALB ingress for the OTEL collector endpoint via `additionalIngresses`
+- Adds an internal ALB ingress for the OTEL collector endpoint via `additionalManifests`
 - Enables a HorizontalPodAutoscaler for the HyperDX deployment
 
 The primary ingress uses the chart's passthrough pattern: `annotations` and `spec` are rendered verbatim, so any ALB-specific configuration is expressed directly in values.

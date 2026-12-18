@@ -59,3 +59,35 @@ tests:
       - matchRegex:
           path: data.CLICKHOUSE_PROMETHEUS_METRICS_ENDPOINT
           pattern: "test-release-clickstack-clickhouse-clickhouse-headless:9363"
+
+  - it: should leave the Prometheus endpoint empty when ClickHouse is external
+    set:
+      clickhouse:
+        enabled: false
+    asserts:
+      - equal:
+          path: data.CLICKHOUSE_PROMETHEUS_METRICS_ENDPOINT
+          value: ""
+
+  - it: should leave the Prometheus endpoint empty when PromQL is off
+    set:
+      clickstack:
+        promql:
+          enabled: false
+    asserts:
+      - equal:
+          path: data.CLICKHOUSE_PROMETHEUS_METRICS_ENDPOINT
+          value: ""
+
+  - it: should leave the Prometheus endpoint empty when ClickHouse is too old for the PromQL handlers
+    set:
+      clickhouse:
+        cluster:
+          spec:
+            containerTemplate:
+              image:
+                tag: "25.8-alpine"
+    asserts:
+      - equal:
+          path: data.CLICKHOUSE_PROMETHEUS_METRICS_ENDPOINT
+          value: ""
